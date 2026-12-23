@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';connect-src https://api.github.com;form-action 'self';base-uri 'none'">
+<title>등록업체 관리 (대사관 전용)</title>
+<style>
+:root{--ink:#12213A;--mute:#55627A;--line:#D5DDE8;--blue:#0B4595;--red:#B3231C;--green:#12734A}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#EDF1F6;color:var(--ink);line-height:1.5;font-size:16px;word-break:keep-all}
+header{background:var(--ink);color:#fff;padding:14px 18px}header h1{font-size:19px}header p{font-size:14px;color:#CBD5E4}
+main{max-width:860px;margin:0 auto;padding:14px 14px 60px;display:grid;gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+input,button{font:inherit;min-height:46px;border-radius:10px}input{width:100%;border:1px solid #9AA7BA;padding:0 12px;background:#fff;color:var(--ink);font-size:16px}
+button{border:0;background:var(--blue);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #9AA7BA}button.r{background:var(--red)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #E2A400;outline-offset:2px}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.co{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}.co b.k{grid-row:span 2;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;letter-spacing:.06em}.co strong{font-size:17px;overflow-wrap:anywhere}.co small{color:var(--mute);font-size:13.5px;overflow-wrap:anywhere}.co .bt{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .bt button{flex:1}
+.chip{font-size:14px;font-weight:800;border-radius:8px;padding:5px 10px;background:#E3F3EA;color:var(--green);text-align:center}.chip.s{background:#FCE4E2;color:var(--red)}.chip.w{background:#FFF1D6;color:#6B4300}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:92vh;color:var(--ink)}dialog::backdrop{background:#0a1426b0}.dl{padding:18px}.dl h2{font-size:20px;margin-bottom:4px}
+.op{display:grid;gap:8px;margin-top:10px}.op label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;margin:0;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:16px}.op input{width:20px;min-height:20px;height:20px;grid-row:span 2}.op small{font-weight:500;color:var(--mute);font-size:13.5px}.op label:has(:checked){border-color:var(--blue);background:#EEF4FD}
+.pv{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--red);color:#fff;font-weight:700}.pv.n{background:var(--green)}.pv span{display:block;font-weight:500;font-size:14px}
+#msg{font-weight:700;white-space:pre-line}.e{color:var(--red)}.k2{color:var(--green)}.todo{font-size:14px;color:var(--mute);margin-top:10px;padding-left:18px}
+</style></head><body>
+<header><h1>등록업체 관리</h1><p>대사관 전용. 관리 키가 있어야 저장됩니다.</p></header>
+<main>
+<form class="box" id="kf"><label for="key" style="margin-top:0">관리 키</label><div class="row"><input id="user" name="username" autocomplete="username" value="visa-check-mn" hidden><input id="key" name="password" type="password" autocomplete="current-password" placeholder="github_pat_ 로 시작하는 키" style="flex:3 1 220px"><button>연결</button></div><p style="font-size:14px;color:var(--mute);margin-top:8px">키는 이 화면을 닫으면 지워집니다. 키 없이도 명단은 볼 수 있습니다.</p></form>
+<div class="box" id="mb" hidden><div id="msg" role="status"></div></div>
+<div class="box"><div class="row"><input id="q" placeholder="코드나 업체명으로 찾기" aria-label="찾기" style="flex:3 1 200px"><button class="g" id="only" type="button" aria-pressed="false">제재 중만 보기</button></div></div>
+<div id="ls" style="display:grid;gap:10px"></div>
+<div class="box"><button class="g" id="dl" type="button">바뀐 명단을 파일로 받기 (키가 안 될 때)</button></div>
+</main>
+<dialog id="d"><form method="dialog" class="dl" id="df"></form></dialog>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const API='https://api.github.com/repos/visa-check-mn/visa-check-mn.github.io/contents/list.js';
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ulaanbaatar'}).format(new Date()),dot=s=>s?s.split('-').map(Number).join('.')+'.':'';
+let L=[],H='',KEY='',only=false,busy=false;
+function parse(t){const i=t.indexOf('window.LIST=');if(i<0)throw Error('명단 형식 오류');const a=JSON.parse(t.slice(i+12).trim().replace(/;$/,''));if(!a.length||a.some(r=>!r.code||!r.key||!r.name))throw Error('명단 형식 오류');return[t.slice(0,i),a]}
+const text=()=>H+'window.LIST=[\n'+L.map(r=>'  '+JSON.stringify(r)).join(',\n')+'\n];\n';
+const say=(m,c='')=>{$('mb').hidden=!m;$('msg').className=c;$('msg').textContent=m};
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0))),enc=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)};
+async function api(o={}){const r=await fetch(API+(o.method?'':'?t='+Date.now()),{cache:'no-store',...o,headers:{Authorization:'Bearer '+KEY,Accept:'application/vnd.github+json'}});if(!r.ok){const m={401:'관리 키가 틀렸거나 만료됐습니다.',403:'이 키에는 저장 권한이 없습니다.',404:'이 키로는 저장소에 접근할 수 없습니다.',409:'다른 곳에서 먼저 고쳤습니다. 다시 연결한 뒤 해 주세요.',422:'다른 곳에서 먼저 고쳤습니다. 다시 연결한 뒤 해 주세요.'}[r.status];throw Error(m||'GitHub 오류 '+r.status)}return r.json()}
+const pub=()=>new Promise((ok,no)=>{delete window.LIST;const s=document.createElement('script');s.src='list.js?t='+Date.now();s.onload=()=>{s.remove();Array.isArray(window.LIST)?ok(window.LIST):no(Error('명단을 읽지 못했습니다'))};s.onerror=()=>no(Error('명단을 읽지 못했습니다'));document.head.append(s)});
+function st(r){const t=today(),a=r.sfrom||'',b=r.sto||'';
+ if(r.status==='정지'){if(a&&t<a)return['w','정지 예정 '+dot(a)];if(b&&t>b)return['','정상 (정지 끝남)'];return['s','업무 정지 중 '+(b?'~'+dot(b):'무기한')]}
+ if(r.status==='취소')return a&&t<a?['w','취소 예정 '+dot(a)]:['s','등록 취소'];if(r.status==='제외')return a&&t<a?['w','제외 예정 '+dot(a)]:['s','등록업체 제외'];
+ if(t>r.to)return['s','기간 만료'];if(t<r.from)return['w',dot(r.from)+' 개시'];return['','정상']}
+function show(){const f=$('q').value.trim().toLowerCase(),A=L.filter(r=>(!f||(r.code+' '+r.name+' '+(r.sign||'')).toLowerCase().includes(f))&&(!only||['정지','취소','제외'].includes(r.status)&&st(r)[0]));
+ $('ls').innerHTML=A.length?'':'<div class="box">해당하는 업체가 없습니다.</div>';
+ for(const r of A){const[c,t]=st(r),e=document.createElement('div');e.className='box co';e.innerHTML=`<b class="k">${esc(r.code)}</b><strong>${esc(r.name)}</strong><span class="chip ${c}">${esc(t)}</span><small>${esc([r.addr,r.tel].filter(Boolean).join(' · ')||'주소·전화 미등록')}</small><div class="bt"><button type="button">제재 / 해제</button><button type="button" class="g">주소·전화 수정</button></div>`;const[b1,b2]=e.querySelectorAll('button');b1.onclick=()=>sanc(r);b2.onclick=()=>info(r);$('ls').append(e)}}
+const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number),last=new Date(Date.UTC(y,m-1+n+1,0)).getUTCDate();return new Date(Date.UTC(y,m-1+n,d<=last?d-1:last)).toISOString().slice(0,10)};
+function sanc(r){const O=[['정지','업무 정지','정한 기간 동안 무효. 끝나면 자동으로 정상 표시'],['취소','등록 취소','시작일부터 무효. 자동으로 풀리지 않음'],['제외','등록업체 제외','시작일부터 명단에서 제외된 것으로 표시'],['정상','제재 없음 / 해제','바로 정상 표시로 돌아감']];
+ $('df').innerHTML=`<h2>${esc(r.code)} ${esc(r.name)}</h2><p style="color:var(--mute)">현재: ${esc(st(r)[1])}</p><div class="op">${O.map(o=>`<label><input type="radio" name="s" value="${o[0]}" ${o[0]===r.status?'checked':''}>${o[1]}<small>${o[2]}</small></label>`).join('')}</div>
+ <div id="pd"><div class="row"><div><label for="a">시작일</label><input type="date" id="a" value="${esc(r.sfrom||today())}"></div><div id="ed"><label for="b">종료일 (그날까지 정지)</label><input type="date" id="b" value="${esc(r.sto||'')}"></div></div><div class="row" id="qk" style="margin-top:8px">${[1,3,6].map(n=>`<button type="button" class="g" data-n="${n}">${n}개월</button>`).join('')}<button type="button" class="g" data-n="0">무기한</button></div></div>
+ <div class="pv" id="pv"></div><ul class="todo" id="td"><li>업체에 처분을 서면으로 알렸는지 확인</li><li>등록 표지 원본 회수(제재 중 게시 금지)</li><li>KVAC에 통보</li></ul>
+ <div class="row" style="margin-top:14px"><button type="button" class="g" id="no">닫기</button><button type="button" id="ok"></button></div><p id="er" class="e" style="margin-top:8px"></p>`;
+ const v=()=>$('df').querySelector('[name=s]:checked')?.value;
+ const up=()=>{const s=v(),a=$('a').value,b=$('b').value;$('pd').hidden=s==='정상';$('ed').hidden=$('qk').hidden=s!=='정지';$('td').hidden=s==='정상';$('ok').textContent=s==='정상'?'해제하고 공개':'제재 저장하고 공개';$('ok').className=s==='정상'?'':'r';$('pv').className='pv'+(s==='정상'?' n':'');
+  $('pv').innerHTML=s==='정상'?'QR 화면: 정상으로 표시됩니다':`QR 화면: 유효하지 않습니다 · ${{정지:'업무 정지 중',취소:'등록 취소',제외:'등록업체에서 제외'}[s]}<span>${s==='정지'?(b?dot(a)+' ~ '+dot(b):dot(a)+'부터 별도 해제 시까지'):dot(a)+'부터'}${a>today()?' (시작일 전까지는 정상 표시)':''}</span>`};
+ $('df').onchange=up;$('df').oninput=up;$('qk').onclick=e=>{const n=e.target.dataset.n;if(n===undefined)return;$('b').value=n==='0'?'':plus($('a').value||today(),+n);up()};
+ $('no').onclick=()=>$('d').close();$('ok').onclick=()=>{const s=v(),a=$('a').value,b=$('b').value;if(s!=='정상'&&!a)return $('er').textContent='시작일을 넣으세요.';if(s==='정지'&&b&&b<a)return $('er').textContent='종료일이 시작일보다 빠릅니다.';
+  save(r.code,s==='정상'?{status:s,sfrom:'',sto:''}:{status:s,sfrom:a,sto:s==='정지'?b:''},`${r.code} ${s==='정상'?'제재 해제':s==='정지'?'업무 정지 '+a+' ~ '+(b||'무기한'):s+' '+a}`)};up();$('d').showModal()}
+function info(r){const F=[['sign','간판 이름'],['addr','주소'],['tel','대표번호 (여러 개면 쉼표로)'],['from','등록 시작일'],['to','등록 만료일']];
+ $('df').innerHTML=`<h2>${esc(r.code)} ${esc(r.name)}</h2><p style="color:var(--mute)">저장하면 QR 화면에 그대로 공개됩니다.</p>${F.map(([k,l])=>`<label for="i_${k}">${l}</label><input id="i_${k}" type="${k==='from'||k==='to'?'date':'text'}" value="${esc(r[k]||'')}">`).join('')}<div class="row" style="margin-top:14px"><button type="button" class="g" id="no">닫기</button><button type="button" id="ok">저장하고 공개</button></div><p id="er" class="e" style="margin-top:8px"></p>`;$('df').onchange=$('df').oninput=null;
+ $('no').onclick=()=>$('d').close();$('ok').onclick=()=>{const o={};F.forEach(([k])=>o[k]=$('i_'+k).value.trim());if(!o.from||!o.to||o.from>o.to)return $('er').textContent='등록 기간을 확인하세요.';save(r.code,o,r.code+' 업체 정보 수정')};$('d').showModal()}
+async function save(code,ch,msg){if(busy)return;
+ if(!KEY){Object.assign(L.find(r=>r.code===code),ch);$('d').close();show();return say('아직 공개되지 않았습니다. 관리 키를 연결해 다시 저장하거나, 맨 아래에서 파일로 받아 올리세요.','e')}
+ busy=true;$('ok').disabled=true;$('ok').textContent='저장하는 중';try{const g=await api();[H,L]=parse(dec(g.content));const r=L.find(r=>r.code===code);if(!r)throw Error('업체를 찾지 못했습니다');Object.assign(r,ch);await api({method:'PUT',body:JSON.stringify({message:msg,content:enc(text()),sha:g.sha})});$('d').close();show();say(`저장했습니다: ${msg}\n조회 화면에 반영되는지 확인하는 중입니다.`,'k2');check(code,ch,msg)}catch(e){$('er').textContent=e.message;$('ok').textContent='다시 저장'}finally{busy=false;if($('ok'))$('ok').disabled=false}}
+async function check(code,ch,msg){for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,10000));try{const r=(await pub()).find(r=>r.code===code);if(r&&Object.keys(ch).every(k=>(r[k]||'')===ch[k]))return say(`반영됐습니다: ${msg}\nQR을 찍어 한 번 더 확인하세요.`,'k2')}catch(e){}}say(`저장은 됐지만 아직 조회 화면에 보이지 않습니다: ${msg}\n10분 뒤 QR을 찍어 확인하세요.`,'e')}
+$('kf').onsubmit=async e=>{e.preventDefault();KEY=$('key').value.trim();if(!KEY)return;say('연결하는 중입니다.');try{const g=await api();[H,L]=parse(dec(g.content));show();say('연결됐습니다. 이제 저장할 수 있습니다.','k2')}catch(x){KEY='';say(x.message,'e')}};
+$('q').oninput=show;$('only').onclick=()=>{only=!only;$('only').setAttribute('aria-pressed',only);$('only').textContent=only?'전체 보기':'제재 중만 보기';show()};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/javascript'}));a.download='list.js';a.click()};
+if(top===self)pub().then(l=>{L=l;H='// 등록업체 명단. manage.html에서 고치세요.\n';show()}).catch(e=>say(e.message,'e'));
+</script></body></html>

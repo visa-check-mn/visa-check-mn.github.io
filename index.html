@@ -5,7 +5,7 @@
 <style>
 :root{--ink:#12213A;--mute:#55627A;--line:#D8DFE9;--blue:#0B4595;--c:#55627A;--soft:#EEF2F7}
 *{box-sizing:border-box;margin:0}body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans",system-ui,sans-serif;background:#EDF1F6;color:var(--ink);line-height:1.5;word-break:keep-all;font-size:16px}
-header{background:var(--ink);color:#fff;padding:16px 20px;border-bottom:3px solid #E2C27A}header b{display:block;font-size:16px}header span{font-size:13px;color:#CBD5E4}
+header{background:var(--ink);color:#fff;padding:10px 18px;border-bottom:3px solid #E2C27A}header b{display:block;font-size:16px}header span{font-size:13px;color:#CBD5E4}
 main{max-width:520px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .v{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .top{background:var(--c);color:#fff;padding:26px 20px 22px;text-align:center}.ic{width:76px;height:76px;margin:0 auto 12px;display:block}
@@ -17,44 +17,67 @@ dl{padding:14px 20px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);
 form{display:flex;gap:8px;margin-top:10px}input{flex:1;min-width:0;height:48px;border:1px solid #9AA7BA;border-radius:10px;padding:0 14px;font:700 17px inherit;font-size:17px;text-transform:uppercase}button,.a{height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;padding:0 18px;cursor:pointer}
 .a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;height:auto;min-height:48px;padding:8px 14px;margin-top:10px}:focus-visible{outline:3px solid #E2A400;outline-offset:2px}
 small{display:block;color:var(--mute);font-size:13px;text-align:center}
-.act{margin:14px auto 0;font-size:16.5px;font-weight:700;line-height:1.4;max-width:30em}.act span{display:block;font-weight:500;font-size:14.5px;opacity:.95}.c{display:grid;gap:8px;margin-top:10px}.c button{height:auto;min-height:48px;text-align:left;background:#fff;color:var(--ink);border:1px solid #9AA7BA;padding:8px 14px}.top{padding-bottom:20px}</style></head><body>
-<header><b>주몽골대한민국대사관</b><span>Визний материал төлөөлөн авах газрын бүртгэл шалгах · 사증 대리신청업체 등록 조회</span></header>
+.act{margin:14px auto 0;font-size:16.5px;font-weight:700;line-height:1.4;max-width:30em}.act span{display:block;font-weight:500;font-size:14.5px;opacity:.95}.c{display:grid;gap:8px;margin-top:10px}.c button{height:auto;min-height:48px;text-align:left;background:#fff;color:var(--ink);border:1px solid #9AA7BA;padding:8px 14px}.top{padding-bottom:20px}.how{display:block;margin:12px auto 0;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:700;line-height:1.4;background:#FFF1D6;color:#6B4300;max-width:22em}.how.y{background:#E3F3EA;color:#0C5636}.top{padding:16px 18px 16px}.ic{width:54px;height:54px;margin-bottom:6px}.top h1{font-size:25px}.top p{font-size:17px}.act{margin-top:8px;font-size:15px}.act span{font-size:13.5px}
+.nm{padding:16px 18px 2px}.nm strong{font-size:29px;font-weight:800}.nm em{display:block;font-style:normal;font-size:16px;color:var(--mute);margin-top:2px}.nm i{margin-top:8px;font-size:17px;padding:2px 13px 2px 15px}
+.ad{margin:12px 18px 0;padding:11px 14px;border-radius:12px;background:var(--soft)}.ad b{display:block;font-size:13px;color:var(--mute)}.ad span{display:block;font-size:20px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.tel{display:block;margin:10px 18px 0;padding:9px 14px 11px;border-radius:12px;background:var(--blue);color:#fff;text-align:center;text-decoration:none;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:.02em}.tel small{color:#DCE7F7;font-size:13px;font-weight:600;letter-spacing:0}.em2{background:#7A130E}.em2 small{color:#FFE3E0}
+.per{margin:10px auto 0;padding:7px 12px;border-radius:10px;background:#fff;color:#B3231C;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.ng .nm strong,.ng .ad span{color:#5B6475}.how{margin:12px 18px 0;max-width:none;text-align:center}.em{color:var(--blue);font-weight:800}</style></head><body>
+<header><b>주몽골대한민국대사관 · БНСУ-ын ЭСЯ</b><span>사증 대리신청업체 등록 조회</span></header>
 <main><section class="v none" id="v" aria-live="polite"><div class="top"><h1>Шалгаж байна</h1><p>확인하는 중입니다</p></div></section>
 <noscript><section class="do"><b>JavaScript идэвхгүй байна. Албан ёсны зарыг үзнэ үү.</b><br>자바스크립트가 꺼져 있어 조회할 수 없습니다. 대사관 공식 공고를 확인하세요.</section></noscript>
 <section class="do"><h2>Кодоор шалгах · 코드로 조회</h2><form id="f"><input id="q" maxlength="40" aria-label="업체 코드 또는 상호" placeholder="P01" autocomplete="off" autocapitalize="characters"><button>Шалгах · 조회</button></form><div class="c" id="c"></div>
 <a class="a" rel="noopener noreferrer" target="_blank" href="https://omn.mofa.go.kr/mn-ko/brd/m_373/view.do?seq=1339574">Элчин сайдын яамны зар<br>대사관 공식 공고 보기</a></section>
-<section class="do"><p><b>KVAC-д өөрөө шууд мэдүүлэх боломжтой.</b><br><span class="ko">KVAC에 본인이 직접 신청할 수도 있습니다.</span></p><p><b>Тэмдгийг хуулбарлаж болзошгүй. Дэлгэц дээрх нэр энэ газрынхаас өөр бол 7007-1030 руу мэдэгдэнэ үү.</b><br><span class="ko">표지는 복사될 수 있습니다. 화면의 상호가 이 업체와 다르면 7007-1030으로 알려 주세요.</span></p></section>
+<section class="do"><p><b>KVAC-д өөрөө шууд мэдүүлэх боломжтой.</b><br><span class="ko">KVAC에 본인이 직접 신청할 수도 있습니다.</span></p><p><b>Тэмдгийг хуулбарлаж болзошгүй. Дэлгэц дээрх нэр, хаяг энэ газрынхаас өөр бол материалаа бүү өгөөрэй. <a class="em" href="tel:+97670071030">7007-1030</a> руу мэдэгдэнэ үү.</b><br><span class="ko">표지는 복사될 수 있습니다. 화면의 상호나 주소가 이 업체와 다르면 서류를 맡기지 말고 <a class="em" href="tel:+97670071030">7007-1030</a>으로 알려 주세요.</span></p></section>
 <small>Бүртгэлтэй байх нь виз олгох болон үйлчилгээний чанарын баталгаа болохгүй.<br>등록은 사증 발급이나 서비스 품질을 보증하지 않습니다.</small></main>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const P={ok:'<path d="M22 39l11 11 22-24"/>',bad:'<path d="M26 26l24 24M50 26L26 50"/>',warn:'<path d="M38 22v21M38 53v.5"/>',info:'<path d="M38 22v17l11 7"/>',none:'<path d="M38 22v21M38 53v.5"/>'};
 const ico=k=>`<svg class="ic" viewBox="0 0 76 76" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="38" cy="38" r="34" stroke-width="4"/>${P[k]}</svg>`;
 const NO=['Энд материалаа бүү өгөөрэй','이곳에 서류를 맡기지 마세요'];
-const M={ok:['ok','Бүртгэлтэй','등록 업체입니다',['Доорх нэр энэ газрынх мөн эсэхийг шалгана уу','아래 상호가 이 업체가 맞는지 확인하세요']],
+const M={ok:['ok','Бүртгэлтэй','등록 업체입니다',['Доорх нэр, хаяг энэ газрынх мөн эсэхийг шалгана уу','아래 상호와 주소가 이 업체가 맞는지 확인하세요']],
 list:['info','Жагсаалтад байна','명단에 있는 업체입니다',['Тэмдгийг QR кодоор шалгана уу','표지가 진짜인지는 QR을 찍어 확인하세요']],
-stop:['warn','Түр зогссон','업무 정지 중입니다',NO],off:['bad','Бүртгэл цуцлагдсан','등록이 취소되었습니다',NO],exp:['bad','Хугацаа дууссан','등록 기간이 끝났습니다',NO],
+stop:['bad','Хүчингүй. Түр зогссон','유효하지 않습니다 · 업무 정지 중',['Энэ хугацаанд материал авах, тэмдэг байрлуулах эрхгүй. Материалаа бүү өгөөрэй','정지 기간에는 서류를 받을 수 없고 등록 표지도 걸 수 없습니다. 서류를 맡기지 마세요']],
+off:['bad','Бүртгэл цуцлагдсан','유효하지 않습니다 · 등록 취소',['Материал авах, тэмдэг байрлуулах эрхгүй. Материалаа бүү өгөөрэй','서류를 받을 수 없고 등록 표지도 걸 수 없습니다. 서류를 맡기지 마세요']],
+out:['bad','Бүртгэлээс хасагдсан','유효하지 않습니다 · 등록업체에서 제외',['Материал авах, тэмдэг байрлуулах эрхгүй. Материалаа бүү өгөөрэй','서류를 받을 수 없고 등록 표지도 걸 수 없습니다. 서류를 맡기지 마세요']],
+exp:['bad','Хугацаа дууссан','등록 기간이 끝났습니다',NO],
 no:['bad','Бүртгэлгүй','등록되지 않은 업체입니다',NO],fake:['bad','Хүчингүй тэмдэг','유효하지 않은 표지입니다',['Энд материалаа бүү өгөөрэй. 7007-1030 руу мэдэгдэнэ үү','서류를 맡기지 말고 7007-1030으로 알려 주세요']],
 miss:['none','Олдсонгүй','찾을 수 없습니다',['Тэмдэг дээрх кодыг (жишээ нь P01) дахин шалгана уу','표지에 적힌 코드(예: P01)를 다시 확인하세요']],
 pick:['none','Газраа сонгоно уу','업체를 선택하세요',['Доорх жагсаалтаас сонгоно уу','아래 목록에서 골라 주세요']],
 old:['none','Дахин шалгана уу','다시 조회하세요',['Хуудсыг дахин ачаална уу','조회한 지 오래되어 새로고침이 필요합니다']],
 err:['none','Шалгах боломжгүй байна','지금은 조회할 수 없습니다',['Албан ёсны зарыг шалгана уу','아래 대사관 공식 공고를 확인하세요']],
 idle:['none','Кодоо оруулна уу','업체 코드를 입력하세요',['Тэмдэг дээрх код, жишээ нь P01','표지에 적힌 코드, 예: P01']]};
+const dot=s=>s.split('-').map(Number).join('.'),_=0;
 const UB=o=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ulaanbaatar',...o}),day=d=>UB({}).format(d),D=/^20\d\d-\d\d-\d\d$/;
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const LOOK={'А':'A','В':'B','Е':'E','К':'K','М':'M','Н':'H','О':'O','Р':'P','С':'C','Т':'T','У':'Y','Ү':'Y','Х':'X'};
 const up=s=>String(s||'').trim().toUpperCase().replace(/[А-ЯҮӨ]/g,c=>LOOK[c]||c),flat=s=>up(s).replace(/[^A-Z0-9]/g,'');
 function load(){return new Promise((ok,no)=>{delete window.LIST;const s=document.createElement('script'),t=setTimeout(()=>{s.remove();no()},8000);s.src='list.js?t='+Date.now();s.onload=()=>{clearTimeout(t);s.remove();const L=window.LIST;Array.isArray(L)&&L.length&&L.every(r=>r&&/^[A-Z]\d\d$/.test(r.code)&&r.name&&r.key)&&new Set(L.map(r=>r.code)).size===L.length?ok(L):no()};s.onerror=()=>{clearTimeout(t);no()};document.head.append(s)})}
-function state(r,now){if(!D.test(r.from)||!D.test(r.to))return'err';const t=day(now),s=String(r.status||'').trim();if(s==='취소')return'off';if(s==='정지')return'stop';if(s!=='정상')return'err';if(t>r.to)return'exp';if(t<r.from)return'soon';return'ok'}
+const PER=r=>D.test(r.sfrom||'')?`${dot(r.sfrom)} ~ ${D.test(r.sto||'')?dot(r.sto):''}`:'';
+function state(r,now){if(!D.test(r.from)||!D.test(r.to))return'err';const t=day(now),s=String(r.status||'').trim(),a=r.sfrom||'',b=r.sto||'';if(a&&!D.test(a)||b&&!D.test(b))return'err';
+ if(s==='취소'||s==='제외'){if(!a||t>=a)return s==='취소'?'off':'out'}else if(s==='정지'){if((!a||t>=a)&&(!b||t<=b))return'stop'}else if(s!=='정상')return'err';
+ if(t>r.to)return'exp';if(t<r.from)return'soon';return'ok'}
 let seq=0,last=null,at=0;
-function draw(k,r,now){let m=M[k];if(k==='soon'){const[y,a,b]=String(r.from).split('-').map(Number);m=['info',`${y}.${a}.${b}-нд эхэлнэ`,`등록 업체 · ${y}.${a}.${b}. 업무 개시`,['Энэ өдрөөс өмнө материал авахгүй','개시일 전에는 서류를 받지 않습니다']]}
- const[c,mn,ko,a]=m;$('v').className='v '+c;$('v').innerHTML=`<div class="top">${ico(c)}<h1>${mn}</h1><p>${ko}</p><div class="act">${a[0]}<span>${a[1]}</span></div></div>`+(r?`<div class="nm"><strong>${esc(r.name)}</strong><i>${esc(r.code)}</i></div>`:'')+(k==='idle'||k==='pick'||k==='old'?'':`<dl>${r?`<dt>Дугаар · 등록번호</dt><dd>KR-MN-${esc(String(r.from||'').slice(2,4))}-${esc(r.code)}</dd>${r.sign?`<dt>Самбар · 간판 이름</dt><dd>${esc(r.sign)}</dd>`:''}${r.addr?`<dt>Байршил · 주소</dt><dd>${esc(r.addr)}</dd>`:''}<dt>Хугацаа · 유효기간</dt><dd>~ ${esc(r.to)}</dd>`:''}<dt>Цаг · 조회 시각</dt><dd>${UB({dateStyle:'short',timeStyle:'medium'}).format(now)}</dd></dl>`)}
+function draw(k,r,now,scan){let m=M[k];if(k==='soon'){const[y,a,b]=String(r.from).split('-').map(Number);m=['info',`${y}.${a}.${b}-нд эхэлнэ`,`등록 업체 · ${y}.${a}.${b}. 업무 개시`,['Энэ өдрөөс өмнө материал авахгүй','개시일 전에는 서류를 받지 않습니다']];if(!scan)m[0]='none'}
+ const[c,mn,ko,a]=m,bad=['stop','off','out'].includes(k),good=['ok','soon','list'].includes(k);
+ const tels=r&&good?String(r.tel||'').split(/[,\/;]+/).map(s=>s.trim()).filter(Boolean):[];
+ const num=s=>{const d=s.replace(/\D/g,'');return'+'+(d.length===8?'976'+d:d)};
+ let h=`<div class="top">${ico(c)}<h1>${mn}</h1><p>${ko}</p>`;
+ if(bad&&k==='stop')h+=`<div class="per">${PER(r)||'Хугацаа тодорхойгүй · 별도 해제 시까지'}</div>`;else if(bad&&PER(r))h+=`<div class="per">${dot(r.sfrom)}-с · 부터</div>`;
+ h+=`<div class="act">${a[0]}<span>${a[1]}</span></div></div>`;
+ if(r){h+=`<div class="nm"><strong>${esc(r.name)}</strong>${r.sign?`<em>${esc(r.sign)}</em>`:''}<i>${esc(r.code)}</i></div>`;
+  h+=`<div class="ad"><b>Хаяг · 주소</b><span>${r.addr?esc(r.addr):'7007-1030-аас лавлана уу · 대사관에 확인하세요'}</span></div>`;
+  if(good)h+=tels.length?tels.map(s=>`<a class="tel" href="tel:${num(s)}"><small>Залгах · 누르면 전화</small>${esc(s)}</a>`).join(''):'<div class="ad"><b>Утас · 전화</b><small>Бүртгэж байна · 등록 중입니다</small></div>';
+  if(bad)h+='<a class="tel em2" href="tel:+97670071030"><small>Тэмдэг байрлуулсан бол мэдэгдэнэ үү · 표지가 걸려 있으면 신고</small>7007-1030</a>';
+  h+=`<p class="how ${scan&&good?'y':''}">${scan&&bad?'QR нь жинхэнэ боловч одоо хүчингүй<br>발급된 QR이지만 지금은 무효입니다':scan?'QR мэдээлэл таарсан<br>발급된 QR 정보와 일치':'Зөвхөн кодоор хайсан. Тэмдгийг шалгаагүй<br>코드 검색 결과. 표지는 확인되지 않았습니다'}</p>`}
+ if(!['idle','pick','old'].includes(k))h+=`<dl>${r?`<dt>Дугаар · 등록번호</dt><dd>KR-MN-${esc(String(r.from||'').slice(2,4))}-${esc(r.code)}</dd><dt>Хугацаа · 유효기간</dt><dd>${esc(dot(r.from))} ~ ${esc(dot(r.to))}</dd>`:''}<dt>Цаг · 조회 시각</dt><dd>${UB({dateStyle:'short',timeStyle:'medium'}).format(now)}</dd></dl>`;
+ $('v').className='v '+c+(bad?' ng':'');$('v').innerHTML=h}
 async function run(q){const id=++seq;last=q;$('c').innerHTML='';let k='idle',r=null,P2=[];const now=new Date();$('v').className='v none';$('v').innerHTML='<div class="top"><h1>Шалгаж байна</h1><p>확인하는 중입니다</p></div>';
  try{if(top!==self&&!window.DEMO)throw 0;const L=await load();if(id!==seq)return;
   if(q.scan){const n=up(q.code);r=/^[A-Z]\d\d$/.test(n)?L.find(x=>x.code===n):null;if(!r)k='no';else if(await sha(r.code+'|'+q.key)!==r.key){k='fake';r=null}else k=state(r,now)}
   else if(q.code){const n=up(q.code).replace(/^([A-Z])[- ]?O?(\d)$/,'$10$2');r=L.find(x=>x.code===n||`KR-MN-${String(x.from||'').slice(2,4)}-${x.code}`===n)||null;
    if(r){k=state(r,now);if(k==='ok')k='list'}else{const f=flat(n);P2=/[^\x20-\x7E]/.test(n)||f.length<2||f==='LLC'?[]:L.filter(x=>flat(x.name).includes(f));k=P2.length?'pick':'miss'}}
  }catch(e){k='err';r=null}
- if(id!==seq)return;if(k==='err')r=null;at=Date.now();draw(k,r,now);
+ if(id!==seq)return;if(k==='err')r=null;at=Date.now();draw(k,r,now,!!q.scan);
  for(const x of P2){const b=document.createElement('button');b.type='button';b.textContent=`${x.name} (${x.code})`;b.onclick=()=>{$('q').value=x.code;run({code:x.code});scrollTo(0,0)};$('c').append(b)}}
 const go=()=>{const p=new URLSearchParams(location.hash.slice(1)||location.search);run({scan:p.has('c'),code:p.get('c')||'',key:p.get('k')||''})};
 $('f').onsubmit=e=>{e.preventDefault();run({code:$('q').value});scrollTo(0,0)};
